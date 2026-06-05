@@ -50,13 +50,57 @@ readonly>
 
 <div class="modal-footer">
 
-<button
-class="btn btn-success"
-onclick="sendOrder()">
+function sendOrder(){
 
-Send Order
+const name =
+document.getElementById("customerName").value;
 
-</button>
+const phone =
+document.getElementById("customerPhone").value;
+
+const qty =
+document.getElementById("quantity").value;
+
+const product =
+document.getElementById("productName").value;
+
+const notes = "WhatsApp order from Masaka Bike Parts";
+
+fetch("save-order.php", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body:
+    "name="+encodeURIComponent(name)+
+    "&phone="+encodeURIComponent(phone)+
+    "&product="+encodeURIComponent(product)+
+    "&quantity="+encodeURIComponent(qty)+
+    "&notes="+encodeURIComponent(notes)
+})
+
+.then(res => res.json())
+.then(data => {
+
+    const message =
+
+`Hello Masaka Bike Parts
+
+Name: ${name}
+Phone: ${phone}
+
+Product: ${product}
+Quantity: ${qty}
+
+Please confirm availability.`;
+
+    window.open(
+        `https://wa.me/256709934423?text=${encodeURIComponent(message)}`,
+        '_blank'
+    );
+
+});
+}
 
 </div>
 
