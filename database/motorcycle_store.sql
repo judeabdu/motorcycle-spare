@@ -31,6 +31,7 @@ CREATE TABLE orders (
     product_name VARCHAR(255),
     quantity INT,
     notes TEXT,
+    status VARCHAR(50) DEFAULT 'Pending',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
